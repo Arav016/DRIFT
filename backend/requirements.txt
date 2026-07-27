@@ -1,2 +1,6 @@
 # Data preprocessing
 pandas==3.0.5
+
+# Neo4j knowledge graph
+neo4j==6.2.0
+python-dotenv==1.2.2
