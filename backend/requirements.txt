@@ -8,3 +8,15 @@ python-dotenv==1.2.2
 # API
 fastapi==0.140.0
 uvicorn[standard]==0.51.0
+
+# ML
+xgboost==3.3.0
+scikit-learn==1.9.0
+
+# Molecular features (GNN node features)
+requests==2.34.2
+rdkit==2026.03.5
+
+# GNN — GraphSAGE link prediction
+torch==2.13.0
+torch_geometric==2.8.0.post1
