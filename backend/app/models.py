@@ -26,3 +26,18 @@ class NeighborsResponse(CamelModel):
     interactions: list[InteractionEdge]
     total_interactions: int
     returned: int    #returns the number of interactions in the response
+
+
+class DrugProperties(CamelModel):
+    """Molecular properties of a drug."""
+    drug_id: str
+    name: str
+    smiles: str | None
+    pubchem_cid: str | None
+    molecular_weight: float | None
+    logp: float | None
+    tpsa: float | None
+    hbd: int | None
+    hba: int | None
+    rotatable_bonds: int | None
+    structural_alerts: list[str]

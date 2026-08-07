@@ -3,9 +3,32 @@ from __future__ import annotations
 from fastapi import APIRouter, HTTPException, Query
 
 from app.db.neo4j import run_read
-from app.models import Drug, InteractionEdge, NeighborsResponse
+from app.models import Drug, DrugProperties, InteractionEdge, NeighborsResponse
+from app.properties import get_properties
 
 router = APIRouter(prefix="/drugs", tags=["drugs"])
+
+
+@router.get("/{drug_id}/properties", response_model=DrugProperties, summary="Molecular properties of a drug")
+def drug_properties(drug_id: str) -> DrugProperties:
+    """Return a drug's molecular properties."""
+
+    props = get_properties(drug_id)
+    if props is None:
+        raise HTTPException(status_code=404, detail=f"Drug {drug_id} not found")
+    return DrugProperties(
+        drug_id=drug_id.upper(),
+        name=props["name"],
+        smiles=props["smiles"],
+        pubchem_cid=props["cid"],
+        molecular_weight=props["molecular_weight"],
+        logp=props["logp"],
+        tpsa=props["tpsa"],
+        hbd=props["hbd"],
+        hba=props["hba"],
+        rotatable_bonds=props["rotatable_bonds"],
+        structural_alerts=props["structural_alerts"],
+    )
 
 
 @router.get("/search", response_model=list[Drug], summary="Search drugs by name")
@@ -14,7 +37,7 @@ def search_drugs(
     q: str = Query(..., min_length=1, description="Case-insensitive name substring"),
     limit: int = Query(20, ge=1, le=100, description="Maximum results"),
 ) -> list[Drug]:
-    """Search for drugs whose names contain the given substring (case-insensitive)."""
+    """Search for drugs whose names contain the given substring """
 
     rows = run_read(
         """
@@ -35,6 +58,7 @@ def search_drugs(
 
 def get_drug(drug_id: str) -> Drug:
     """Look up a single drug by its DrugBank accession"""
+
     rows = run_read(
         "MATCH (d:Drug {id: $id}) RETURN d.id AS drugId, d.name AS name, d.degree AS degree",
         id=drug_id.upper(),
