@@ -1,4 +1,11 @@
+import { useState } from "react";
 import Dashboard from "../components/Dashboard.jsx";
+import PredictionView from "../components/PredictionView.jsx";
+
+const NAV = [
+  { id: "dashboard", label: "Dashboard" },
+  { id: "predict", label: "Drug Interaction Prediction" },
+];
 
 const TICKER_ITEMS = [
   "EXPLORE",
@@ -9,6 +16,8 @@ const TICKER_ITEMS = [
 ];
 
 export default function Index() {
+  const [view, setView] = useState("dashboard");
+
   return (
     <div className="app">
       <div className="ticker">
@@ -22,12 +31,23 @@ export default function Index() {
       </div>
 
       <header className="nav">
-        <span className="brand">drift</span>
-        <span className="brand-sub">Drug Relationship &amp; Interaction Forecasting Tool</span>
+        <button className="brand" onClick={() => setView("dashboard")}>DRIFT</button>
+        <nav className="nav-links">
+          {NAV.map((n) => (
+            <button
+              key={n.id}
+              className={`nav-link ${view === n.id ? "active" : ""}`}
+              onClick={() => setView(n.id)}
+            >
+              {n.label}
+            </button>
+          ))}
+        </nav>
       </header>
 
       <main className="main">
-        <Dashboard />
+        {view === "dashboard" && <Dashboard />}
+        {view === "predict" && <PredictionView />}
       </main>
     </div>
   );

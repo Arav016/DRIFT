@@ -20,3 +20,11 @@ export function getNeighbors(drugId, { limit = 50, type } = {}) {
 export function getProperties(drugId) {
   return get(`/drugs/${encodeURIComponent(drugId)}/properties`);
 }
+
+export function predictPair(id1, id2) {
+  return get(`/predict/pair?drug1=${encodeURIComponent(id1)}&drug2=${encodeURIComponent(id2)}`);
+}
+
+export function checkLiterature(id1, id2) {
+  return get(`/predict/literature?drug1=${encodeURIComponent(id1)}&drug2=${encodeURIComponent(id2)}`);
+}

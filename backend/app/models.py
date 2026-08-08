@@ -41,3 +41,38 @@ class DrugProperties(CamelModel):
     hba: int | None
     rotatable_bonds: int | None
     structural_alerts: list[str]
+
+
+class PairPrediction(CamelModel):
+    """GraphSAGE-predicted interaction confidence for a drug pair."""
+    drug1_id: str
+    drug1_name: str
+    drug2_id: str
+    drug2_name: str
+    confidence: float
+    threshold: float
+    predicted_interaction: bool
+    is_known_interaction: bool
+    interaction_types: list[str]  # the known interaction type(s), if any
+
+
+class LiteratureArticle(CamelModel):
+    """One PubMed article and how it was classified."""
+    pmid: str
+    title: str
+    label: str
+
+
+class LiteratureEvidence(CamelModel):
+    """PubMed literature evidence for an interaction between two drugs."""
+    drug1_id: str
+    drug1_name: str
+    drug2_id: str
+    drug2_name: str
+    classification: str  # supported | conflicting | absent
+    article_count: int
+    examined: int
+    supporting_articles: int
+    conflicting_articles: int
+    co_mention_only: int
+    evidence: list[LiteratureArticle]

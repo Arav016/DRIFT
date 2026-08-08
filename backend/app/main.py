@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.db.neo4j import close_driver, run_read
-from app.routers import drugs
+from app.routers import drugs, predict
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -29,6 +29,7 @@ app.add_middleware(
 )
 
 app.include_router(drugs.router)
+app.include_router(predict.router)
 
 @app.get("/health", tags=["health"], summary="Liveness and database check")
 def health() -> dict:

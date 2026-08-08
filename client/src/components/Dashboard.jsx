@@ -61,7 +61,7 @@ export default function Dashboard() {
         <section className="hero">
           <div className="hero-left">
             <h1 className="hero-title">
-              drift maps how<br />your drugs <em>interact</em>
+              DRIFT maps how<br />your drugs <em>interact</em>
             </h1>
             <p className="hero-sub">
               Your body doesn't process drugs in isolation — they interact. Search any of 1,868
