@@ -13,3 +13,10 @@ env/
 # Data — raw DrugBank files are not redistributable; processed outputs are derived
 backend/data/raw/
 backend/data/processed/
+
+# Model checkpoints — saved weights, regenerable by training
+backend/ml/checkpoints/
+
+# Personal AI assistant notes
+CLAUDE.md
+.claude/
