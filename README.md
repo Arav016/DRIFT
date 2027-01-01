@@ -112,7 +112,7 @@ pip install -r requirements.txt
 
 ### 4. Ingest data and build molecular features
 
-Place the DrugBank DDI CSV in `backend/data/raw/`, then:
+The interaction data isn't included in this repository (see [Data Source](#data-source)). Download the multiple-type drug-drug interaction dataset (Yu, Mendeley Data, 2020), check that its terms fit your use, and save it as `backend/data/raw/DDI_data.csv` with the columns `drug1_id, drug2_id, drug1_name, drug2_name, interaction_type`. Then:
 
 ```bash
 python scripts/preprocess.py            # clean + dedupe interactions
@@ -241,6 +241,8 @@ drift/
 
 ## Data Source
 
-Drug and interaction data sourced from [DrugBank Open Data](https://go.drugbank.com/releases/latest), available for non-commercial use. Chemical structures (SMILES) and literature are retrieved from [PubChem](https://pubchem.ncbi.nlm.nih.gov/) and [PubMed](https://pubmed.ncbi.nlm.nih.gov/) via NCBI. DRIFT does not redistribute this data.
+The drug-drug interactions come from the multiple-type DDI dataset by Hui Yu ([Mendeley Data, 2020](https://data.mendeley.com/datasets/md5czfsfnd/1)), which is derived from [DrugBank](https://go.drugbank.com/). DrugBank's data is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), so it may be used for non-commercial purposes with attribution; commercial use needs a licence from DrugBank. Drug identifiers (`DB…`) are DrugBank's.
 
-**This project is not intended for clinical use.** GNN predictions are candidate signals for further investigation, not clinical conclusions.
+**This repository contains code only.** The interaction dataset, the processed data and the trained model weights are not included: `backend/data/raw/` and the derived folders are gitignored, and anyone running DRIFT downloads the dataset themselves under its own terms. Chemical structures (SMILES) and literature are retrieved at run time from [PubChem](https://pubchem.ncbi.nlm.nih.gov/) and [PubMed](https://pubmed.ncbi.nlm.nih.gov/) via NCBI. DRIFT is a non-commercial student research project.
+
+**This project is not intended for clinical use and is not medical advice.** GNN predictions are candidate signals for further investigation, not clinical conclusions. Don't use DRIFT to make decisions about medicines.
